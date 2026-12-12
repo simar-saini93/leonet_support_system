@@ -95,4 +95,3 @@ The test configuration uses a loopback Resend HTTP fixture, not a live Resend ac
 
 
 ## your@email.com
-RAMixKIwACe4mcswfzNzXXWL-YfH
