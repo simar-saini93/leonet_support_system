@@ -1,0 +1,51 @@
+{
+  "name": "leonet-managed-it",
+  "version": "2.0.0",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "admin": "node --import tsx scripts/admin.ts",
+    "dev": "next dev",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:e2e": "node --import tsx scripts/e2e.ts",
+    "check": "npm run generate && npm run typecheck && npm test && npm run build",
+    "format": "prettier --write app components lib scripts tests *.ts *.mjs"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-auth": "1.7.30",
+    "dotenv": "18.0.10",
+    "lucide-react": "1.90.0",
+    "next": "16.5.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
+    "prisma": "7.10.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  }
+}

@@ -1,0 +1,22 @@
+name: leonet-support
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: leonet
+      MYSQL_USER: portal
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run npm run setup}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run npm run setup}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - support_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=tcp -h127.0.0.1 -uportal leonet -e 'SELECT 1'"]
+      interval: 4s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+volumes:
+  support_data:
